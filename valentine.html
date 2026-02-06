@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Siddhi ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Falling Hearts Background */
+        .heart-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: -1; overflow: hidden;
+        }
+
+        .heart {
+            position: absolute; color: #ff4d6d; opacity: 0.5;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        h1 {
+            color: black;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* Main Container for relative positioning */
+        .main-container {
+            position: relative;
+            width: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Photo Styling */
+        .photo-frame img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 30px;
+            border: 12px solid white;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Button Styles */
+        button {
+            font-family: 'Fredoka', sans-serif;
+            padding: 15px 30px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            position: absolute; /* Absolute positioning relative to main-container */
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        /* No Button Style */
+        #noBtn {
+            background-color: transparent;
+            color: #e91e63;
+            border: 3px solid #e91e63;
+            left: -120px; /* Position to the left of the image */
+        }
+
+        /* Yes Buttons Style */
+        .yes-btn {
+            background: linear-gradient(45deg, #43e97b 0%, #38f9d7 100%);
+            color: #e91e63;
+            box-shadow: 0 0 20px rgba(67, 233, 123, 0.6);
+            animation: pulse 1.5s infinite;
+        }
+
+        .yes-right {
+            right: -130px; /* Position to the right */
+        }
+
+        .yes-bottom {
+            bottom: -80px; /* Position below */
+        }
+
+        @keyframes pulse {
+             0% { transform: scale(1); }
+             50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(67, 233, 123, 0.9); }
+             100% { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" id="heartBg"></div>
+
+    <h1>Siddhi, will you be my Valentine? 🌸</h1>
+
+    <div class="main-container">
+        <button id="noBtn">No</button>
+
+        <div class="photo-frame">
+            <img id="mainImage" src="myphoto.jpg" alt="My Photo">
+        </div>
+
+        <button class="yes-btn yes-right">YES! 🥰</button>
+        <button class="yes-btn yes-bottom">YES! 🥰</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        // Select all buttons with class 'yes-btn'
+        const yesButtons = document.querySelectorAll('.yes-btn');
+        const mainImage = document.getElementById('mainImage');
+        const mainText = document.querySelector('h1');
+
+        // 1. Falling Hearts
+        function createHearts() {
+            const heartContainer = document.getElementById('heartBg');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heartContainer.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 200);
+        }
+        createHearts();
+
+        // 2. Smooth Runaway "No"
+        noBtn.addEventListener('mouseover', moveButtonSmoothly);
+        noBtn.addEventListener('touchstart', moveButtonSmoothly);
+
+        function moveButtonSmoothly() {
+            // We switch to fixed positioning so it can move anywhere on screen
+            noBtn.style.position = 'fixed';
+            
+            // Calculate safe boundaries so it doesn't go offscreen
+            const maxX = window.innerWidth - noBtn.offsetWidth - 50;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 50;
+            
+            const randomX = Math.max(20, Math.random() * maxX);
+            const randomY = Math.max(20, Math.random() * maxY);
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // 3. The Trap (Clicking No)
+        noBtn.addEventListener('click', () => {
+            alert("WOAH SO YOU DON'T LOVE ME ANYMORE? TU MANNE PYAAR NATHI KARE CHE? 🥺💔");
+        });
+
+        // 4. Success State (Clicking EITHER Yes button)
+        yesButtons.forEach(button => {
+            button.addEventListener('click', handleYesClick);
+        });
+
+        function handleYesClick() {
+            mainText.innerHTML = "YAY EHEHEHEHE! ❤️";
+            // Change image to kissing gif
+            mainImage.src = "https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif";
+            
+            // Hide all buttons
+            noBtn.style.display = 'none';
+            yesButtons.forEach(btn => btn.style.display = 'none');
+
+            // Intensify hearts
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '💖';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = '1.5s'; 
+                document.getElementById('heartBg').appendChild(heart);
+                setTimeout(() => heart.remove(), 1500);
+            }, 50);
+        }
+    </script>
+</body>
+</html>

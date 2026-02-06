@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Siddhi ❤️</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffe6e6; /* Light pink background */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Prevents scrollbars when button moves */
+            text-align: center;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px #fff;
+        }
+
+        .gif-container img {
+            width: 250px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+            position: relative;
+            display: flex;
+            gap: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: #28a745; /* Green */
+            color: white;
+            box-shadow: 0 4px 0 #1e7e34;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #dc3545; /* Red */
+            color: white;
+            box-shadow: 0 4px 0 #a71d2a;
+            position: absolute; /* Allows it to move freely */
+            left: 120px; /* Initial position next to Yes */
+        }
+
+        /* Hidden message class */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="mainText">SIDDHI, WILL YOU BE MY VALENTINE?</h1>
+
+    <div class="gif-container">
+        <img id="mainImage" src="https://media.tenor.com/K2sE88yAbSAAAAAi/mocha-bear-hearts.gif" alt="Cute Bear">
+    </div>
+
+    <div class="btn-container">
+        <button id="yesBtn">YES</button>
+        <button id="noBtn">NO</button>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mainText = document.getElementById('mainText');
+        const mainImage = document.getElementById('mainImage');
+        const btnContainer = document.querySelector('.btn-container');
+
+        // Logic to make the NO button run away
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', moveButton); // For mobile users
+
+        function moveButton() {
+            // Get window size
+            const maxWidth = window.innerWidth - 150; // Subtract button width
+            const maxHeight = window.innerHeight - 150; // Subtract button height
+
+            // Generate random positions
+            const randomX = Math.floor(Math.random() * maxWidth);
+            const randomY = Math.floor(Math.random() * maxHeight);
+
+            // Apply new position (using fixed positioning so it breaks out of the flex container)
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Logic if she manages to click NO
+        noBtn.addEventListener('click', () => {
+            alert("WOAH SO YOU DON'T LOVE ME ANYMORE, TU MANNE PYAAR NATHI KARE CHE 🥺");
+        });
+
+        // Logic when clicking YES
+        yesBtn.addEventListener('click', () => {
+            // Change Text
+            mainText.innerHTML = "YAY EHEHEHEHE ❤️";
+            
+            // Change Image to Kissing Cat GIF
+            // Using a popular Mocho Mochi cat kissing gif
+            mainImage.src = "https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif";
+
+            // Hide the buttons
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
